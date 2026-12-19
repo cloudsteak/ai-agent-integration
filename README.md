@@ -19,8 +19,9 @@ AI-alapú fejlesztői eszközök és alkalmazások (pl. Cursor) integrálása a 
 | AI-eszköz | Felhő | Leírás |
 |---|---|---|
 | Cursor | GCP | [Cursor – GCP (Gemini) integráció](integrations/cursor/gcp.md) |
+| Cursor | Azure | [Cursor – Azure AI Foundry integráció](integrations/cursor/azure.md) |
 
-Tervezett: Cursor – AWS, Cursor – Azure, és további AI-eszközök saját mappával.
+Tervezett: Cursor – AWS, és további AI-eszközök saját mappával.
 
 ### Use case-ek (`use-cases/`)
 
@@ -38,4 +39,4 @@ Valós helyzetek, döntésekkel és tanulságokkal. A technikai lépésekre az i
 
 ## Utolsó ellenőrzés
 
-2026. december (Cursor, Google Cloud, Google AI Studio).
+2026. december (Cursor, Google Cloud, Google AI Studio, Microsoft Foundry).
