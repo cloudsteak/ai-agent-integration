@@ -1,4 +1,4 @@
-# ai-agent-integration
+# AI Agent Integráció
 
 AI-alapú fejlesztői eszközök és alkalmazások (pl. Cursor) integrálása a felhőszolgáltatók megoldásaival: lépésről lépésre útmutatók és valós use case-ek.
 
