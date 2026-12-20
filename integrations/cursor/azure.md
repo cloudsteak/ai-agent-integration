@@ -2,7 +2,7 @@
 
 Cél: a Cursorban Azure OpenAI modelleket használni a saját Microsoft Foundry (korábban Azure AI Foundry) erőforrás kulcsával (BYOK).
 
-A felületek feliratai verziónként változhatnak. A Microsoft a szolgáltatást ma **Microsoft Foundry** néven dokumentálja. Az alábbi Foundry-lépések a magyar portal feliratait követik (**Build**, **Kezelés**, **Modellek**, **Kezdőlap**).
+A felületek feliratai verziónként változhatnak. A Microsoft a szolgáltatást ma **Microsoft Foundry** néven dokumentálja. Az alábbi Foundry-lépések a magyar portal feliratait követik (**Build**, **Kezelés**, **Modellek**, **Kezdőlap**). A kulcs és az Azure OpenAI végpont az Azure Portalon van: a Foundry erőforrás **Keys and Endpoint** oldalán (**KEY 1**, **KEY 2**).
 
 ## Tartalomjegyzék
 
@@ -86,7 +86,7 @@ Ownerként ezt a szerepkört magadnak is kioszthatod. Ha a szerepkör-kiosztási
 
 Jog nélküli csapattagnak, aki a projektben dolgozik (playground, ügynök, kész deployment használata), a **Foundry User** a belépő szerepkör. A Microsoft ajánlása: **Foundry User** a projekten, és **Reader** a Foundry erőforráson. A Foundry User projektet nem hoz létre, modellt nem telepít, és szerepkört nem oszt ki. Modelltelepítéshez **Contributor**, **Cognitive Services Contributor**, vagy Foundry **Account Owner** / **Owner** kell. Ha valaki csak kész ügynököt hív, a szűkebb szerepkör a **Foundry Agent Consumer**.
 
-A Cursor BYOK az API-kulcsot használja. A Foundry-felhasználó a Foundry portalos kipróbáláshoz kell. A kulcs és a végpont a **Kezdőlapon** a szerepkör nélkül is látszik, ha a projekt megnyitható.
+A Cursor BYOK az API-kulcsot használja. A Foundry-felhasználó a Foundry portalos kipróbáláshoz kell. A **KEY 1** / **KEY 2** és a végpont az Azure Portal **Keys and Endpoint** oldalán van.
 
 ---
 
@@ -99,12 +99,16 @@ A Foundry erőforrásnak több végpontja van. A Cursorhoz az **Azure OpenAI** v
 | Azure OpenAI      | `https://<erőforrás>.openai.azure.com`          | Ezt add meg Base URL-nek                                  |
 | Foundry / projekt | `https://<erőforrás>.services.ai.azure.com/...` | A Cursor jelenlegi BYOK útmutatója szerint nem támogatott |
 
-1. Foundry portal > **Kezdőlap** > **Modell használata**. Itt látszik a **Kulcs**, a **Projektvégpont** és az **Azure OpenAI-végpont**.
-2. Másold ki az **Azure OpenAI-végpont** értékét. A portál ezt `/openai/v1` végződéssel mutatja, például `https://<resource>.openai.azure.com/openai/v1`. A Cursor **Base URL** mezőjébe csak a host kerül: `https://<resource>.openai.azure.com`. A `/openai/v1` útvonalat a Cursor fűzi hozzá.
-3. Másold ki a **Kulcs** értékét. Az Azure Portalon ugyanez a Foundry erőforrás kulcsa. Ha a portál már csak egy kulcsot mutat, azt használd.
-4. A **Projektvégpont** (`https://<erőforrás>.services.ai.azure.com`) a Foundry saját klienseihez kell. A Cursor Base URL-jébe az Azure OpenAI-végpont hostja kell.
-5. A kulcsot ne tedd gitbe, chatbe vagy képernyőképre. Csak a Cursor beállításaiba illeszd.
-6. A két Azure-kulcs a rotálást szolgálja: állítsd át a Cursort a másik kulcsra, majd regeneráld a régit.
+A kulcsok az Azure Portalon vannak. A Foundry **Kezdőlap** egyetlen **Kulcs** mezőt mutat; a **KEY 1** és a **KEY 2** a portál **Keys and Endpoint** oldalán látszik.
+
+1. Azure Portal > a Foundry erőforrás > **Resource Management** > **Keys and Endpoint**.
+2. Kattints a **Show Keys** gombra. Itt látszik a **KEY 1** és a **KEY 2**.
+3. Másold ki a **KEY 1** vagy a **KEY 2** értékét. Próbához a KEY 2 kényelmes: utána ezt lehet rotálni, a KEY 1-et használó más kliens közben megy tovább.
+4. Nyisd meg az **OpenAI** fület. Másold ki a **Language APIs** végpontot. Ez a forma: `https://<resource>.openai.azure.com/`. A Cursor **Base URL** mezőjébe a host kerül: `https://<resource>.openai.azure.com`.
+5. A **Foundry** fül projektvégpontja (`https://<erőforrás>.services.ai.azure.com`) a Foundry saját klienseihez kell. A Cursor Base URL-jébe az OpenAI host kell.
+6. A Foundry portal **Kezdőlapján** ugyanez a kulcs egyetlen **Kulcs** mezőben jelenik meg. A Cursorba a portál **KEY 1** vagy **KEY 2** értékét illeszd. Ha a Foundry az **Azure OpenAI-végpontot** `/openai/v1` végződéssel mutatja, a Cursor **Base URL** mezőjébe akkor is csak a host kerül.
+7. A kulcsot ne tedd gitbe, chatbe vagy képernyőképre. Csak a Cursor beállításaiba illeszd.
+8. A két kulcs a rotálást szolgálja: állítsd át a Cursort a másik kulcsra, majd regeneráld a régit (**Regenerate Key1** / **Regenerate Key2**).
 
 A kulcs a teljes Foundry erőforráshoz hozzáférést ad. A hívás a Cursor szervereiről jön, ezért a tűzfalat a saját géped IP-címére szűkíteni nem lehet.
 
@@ -153,7 +157,7 @@ A költség három rétegben kezelhető:
 3. Töltsd ki a három mezőt:
    - **Base URL:** `https://<resource>.openai.azure.com`
    - **Deployment Name:** `azure-<model>-<purpose>`
-   - **API Key:** a Foundry **Kulcs**
+   - **API Key:** a portál **KEY 1** vagy **KEY 2** értéke
 4. Kapcsold be az **Azure OpenAI** / **Use Azure OpenAI** kapcsolót.
 5. A megerősítő ablakban kattints az **Enable Azure OpenAI API Key** gombra. Ez a mentés.
 6. A **Models** oldalon nyisd meg a **More models** részt, majd válaszd az **Add Custom Model** lehetőséget. Ettől fog megjelenni a saját modell a listában.
